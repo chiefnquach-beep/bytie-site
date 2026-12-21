@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var URL_ = 'https://urkvmbesasulngyugoas.supabase.co/rest/v1/waitlist';
-  var KEY = '__SUPABASE_ANON_KEY__';   // public anon key: insert only, the table cannot be read with it
+  var KEY = 'sb_publishable_V7NGuRRSqDNsLh8BFgPsGw_BDRrz1NG';   // public anon key: insert only, the table cannot be read with it
   var OK = "You're on the list. One email when it's ready.";
   var FAIL = 'Could not save. Try again later.';
   var form = document.getElementById('waitlist'), status = document.getElementById('wl-status');
