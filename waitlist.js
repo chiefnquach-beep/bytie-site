@@ -13,11 +13,16 @@
   var busy = false;
 
   function say(text, bad) { status.textContent = text; status.classList.toggle('err', !!bad); }
-  function done() { form.hidden = true; say(OK, false); document.dispatchEvent(new Event('bytie:pulse')); }
+  function done() {
+    say(OK, false); form.hidden = true;
+    status.focus();                                           // the focused button is gone with the form: keep focus on the message, not BODY
+    document.dispatchEvent(new Event('bytie:pulse'));
+  }
   function source() {
     var s = '';
     try { s = new URLSearchParams(location.search).get('utm_source') || ''; } catch (e) { s = ''; }
-    return (s || location.pathname).slice(0, 64);
+    // only unreserved URL characters and "/": a control character or half an emoji makes the database refuse the row
+    return (s || location.pathname).replace(/[^A-Za-z0-9._~\/-]/g, '').slice(0, 64) || '/';
   }
 
   form.addEventListener('submit', function (ev) {
