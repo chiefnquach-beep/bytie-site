@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://urkvmbesasulngyugoas.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>bytie: learn to prompt Claude</title>
 <meta name="description" content="bytie is a study app for Claude certification exams. 30 minutes a day of lessons and practice.">
@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="viz" aria-hidden="true"></canvas>
 <main>
   <div class="tag">&gt;_ bytie</div>
   <h1>Learn / Prove / Build</h1>
@@ -24,10 +25,26 @@
   </div>
   <p><b class="gold">Status:</b> in testing. The iPhone app is on its way.</p>
   <p>Questions or early access: <a href="mailto:hello@bytie.ai">hello@bytie.ai</a></p>
+  <form id="waitlist" class="wl">
+    <label for="wl-email">Email</label>
+    <input id="wl-email" name="email" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false">
+    <div class="trap" aria-hidden="true">
+      <label for="wl-website">Leave this empty</label>
+      <input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="consent">
+      <input id="wl-consent" name="consent" type="checkbox" required>
+      <span><label for="wl-consent">Get one email when bytie is ready to try. Unsubscribe anytime.</label> <a href="/privacy/">Privacy policy</a></span>
+    </div>
+    <button type="submit">Join the waitlist</button>
+  </form>
+  <p id="wl-status" class="status" role="status" aria-live="polite"></p>
   <footer>
     <p>bytie is exam preparation. It is not made, issued or endorsed by Anthropic, and it does not issue certificates. Claude is a trademark of Anthropic, PBC.</p>
     <p>&copy; 2026 ChiefnVentures LLC</p>
   </footer>
 </main>
+<script src="bg.js" defer></script>
+<script src="waitlist.js" defer></script>
 </body>
 </html>

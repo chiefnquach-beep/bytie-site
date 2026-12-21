@@ -1,7 +1,7 @@
 @font-face{font-family:VT323;src:url(fonts/vt323-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--bg:#000;--panel:#04100a;--line:#14361f;--sys:#36c26a;--ink:#cdeed5;--dim:#5f9a6d;--gold:#e0a33a}
+:root{--bg:#000;--panel:#04100a;--line:#14361f;--sys:#36c26a;--ink:#cdeed5;--dim:#5f9a6d;--gold:#e0a33a;--red:#e5484d}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Plex,ui-monospace,Menlo,Consolas,monospace}
 main{max-width:640px;margin:0 auto;padding:12vh 24px 48px;min-height:100vh;display:flex;flex-direction:column}
@@ -17,3 +17,21 @@ ul{margin:0;padding-left:20px}
 footer{margin-top:auto;padding-top:48px;font-size:13px;color:var(--dim)}
 footer p{margin:0 0 8px}
 .gold{color:var(--gold);font-weight:600}
+[hidden]{display:none!important}
+#viz{position:fixed;inset:0;width:100%;height:100%;opacity:.32;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+.wl{margin:8px 0 16px;display:grid;gap:12px}
+.wl label{color:var(--ink)}
+.wl input[type=email]{width:100%;height:48px;padding:0 14px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.wl input[type=email]:focus-visible,.wl input[type=checkbox]:focus-visible,.wl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.consent input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--sys)}
+.wl button{height:48px;padding:0 20px;font:inherit;font-weight:600;color:var(--bg);background:var(--sys);border:0;border-radius:10px;cursor:pointer;justify-self:start}
+.wl button:disabled{background:var(--dim);cursor:default}
+.trap{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.status{min-height:26px;color:var(--sys)}
+.status.err{color:var(--red)}
+.note{font-size:14px;color:var(--dim)}
+.notice li{margin:0 0 10px}
+h1.small{font-size:clamp(36px,9vw,56px)}
+.tag a{text-decoration:none}
