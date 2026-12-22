@@ -32,6 +32,6 @@ main{position:relative;z-index:1}
 .status{min-height:26px;color:var(--sys)}
 .status.err{color:var(--red)}
 .note{font-size:14px;color:var(--dim)}
-.notice li{margin:0 0 10px}
+.notice li{margin:0 0 10px;overflow-wrap:anywhere}
 h1.small{font-size:clamp(36px,9vw,56px)}
 .tag a{text-decoration:none}
