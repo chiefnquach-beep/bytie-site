@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://urkvmbesasulngyugoas.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://urkvmbesasulngyugoas.supabase.co; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>bytie: learn to prompt Claude</title>
 <meta name="description" content="bytie is a study app for Claude certification exams. 30 minutes a day of lessons and practice.">
@@ -13,7 +13,10 @@
 <body>
 <canvas id="viz" aria-hidden="true"></canvas>
 <main>
-  <div class="tag">&gt;_ bytie</div>
+  <div class="top">
+    <div class="tag">&gt;_ bytie</div>
+    <div data-bytie-music="music/" data-moods="deep-focus:Deep Focus,terminal:Terminal,orbit:Orbit,mix:Mix"></div>
+  </div>
   <h1>Learn / Prove / Build</h1>
   <p>bytie is a study app for Claude certification exams. You go from prompter to engineer in 30 minutes a day, with a small companion that levels up as you do.</p>
   <div class="box">
@@ -46,5 +49,6 @@
 </main>
 <script src="bg.js" defer></script>
 <script src="waitlist.js" defer></script>
+<script src="music.js" defer></script>
 </body>
 </html>
