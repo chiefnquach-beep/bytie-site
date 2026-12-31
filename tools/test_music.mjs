@@ -52,7 +52,7 @@ function build() {
       tracks.push({ id: 'test:' + file.slice(0, -4), category: mood, title: 'Test tone', file, seconds: secs, size: raw.length, sha256: createHash('sha256').update(raw).digest('hex') });
     }
   }
-  const index = JSON.stringify({ version: 1, release: 'test', creator: 'test tones', license: 'CC0-1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', categories: MOODS, tracks });
+  const index = JSON.stringify({ version: 1, release: 'test', creator: 'test tones', license: 'CC-BY-4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', categories: MOODS, tracks });
   fs.writeFileSync(path.join(WORK, 'collection.json'), index);
   const pin = createHash('sha256').update(index).digest('hex');
   const tool = path.join(REPO, 'tools', 'make_music.py');
@@ -72,6 +72,7 @@ function build() {
   for (const f of ['index.html', 'style.css', 'bg.js', 'waitlist.js', 'music.js', 'fonts', 'privacy']) fs.cpSync(path.join(REPO, f), path.join(SITE, f), { recursive: true });
   execFileSync('python3', [tool, src, path.join(WORK, 'collection.json'), path.join(SITE, 'music'), '--index-sha256', pin], { stdio: 'pipe' });
   const made = JSON.parse(fs.readFileSync(path.join(SITE, 'music', 'tracks.json'), 'utf8'));
+  check('make_music.py takes a collection under another licence and records that licence', made.source.license === 'CC-BY-4.0' && made.source.licenseUrl === 'https://creativecommons.org/licenses/by/4.0/', made.source.license);
   const table = (t) => { try { return JSON.parse(fs.readFileSync(path.join(SITE, 'music', t.file.replace(/\.mp3$/, '.json')), 'utf8')).levels; } catch (e) { return ''; } };
   check('make_music.py wrote tracks.json with 4 moods, 13 tracks and the source hash for each, and a level table in a file of its own per track',
     made.moods.length === 4 && made.tracks.length === 13 && made.tracks.every((t) => /^[0-9a-f]{64}$/.test(t.sha256) && fs.existsSync(path.join(SITE, 'music', t.file)) && /^[0-9a-f]{80,}$/.test(table(t))));
@@ -928,8 +929,8 @@ async function real(browser) {
   const listed = new Set(doc.tracks.flatMap((t) => [t.file, t.file.replace(/\.mp3$/, '.json')]).concat(['tracks.json', 'README.md']));
   const extra = fs.readdirSync(path.join(REPO, 'music'), { recursive: true }).map(String).filter((f) => fs.statSync(path.join(REPO, 'music', f)).isFile() && !listed.has(f.split(path.sep).join('/')));
   const bytes = [...listed].reduce((n, f) => n + sizeOf(f), 0);
-  check('real music: every listed track is there with its level table, named by its source hash; CC0 and the source release are named; nothing unlisted in the folder',
-    whole && doc.source.license === 'CC0-1.0' && /^https:\/\/github\.com\/0xBreadguy\/mood-audio\/releases\/tag\//.test(doc.source.page) && extra.length === 0,
+  check('real music: every listed track is there with its level table, named by its source hash; the source release is named; nothing unlisted in the folder',
+    whole && /^https:\/\/github\.com\/0xBreadguy\/mood-audio\/releases\/tag\//.test(doc.source.page) && extra.length === 0,
     `${doc.tracks.length} tracks, ${doc.moods.length} moods, ${(bytes / 1048576).toFixed(1)} MB, tracks.json ${sizeOf('tracks.json')} bytes${extra.length ? ', unlisted: ' + extra.join(' ') : ''}`);
   const html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8');
   const line = 'data-moods="' + doc.moods.map((m) => `${m.id}:${m.name}`).join(',') + '"';

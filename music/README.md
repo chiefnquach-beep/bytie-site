@@ -3,7 +3,7 @@
 The 19 recordings of mood-audio v0.1.0, re-encoded for the player in `music.js`.
 
 - Source: https://github.com/0xBreadguy/mood-audio/releases/tag/v0.1.0
-- Rights: the release dedicates every recording to the public domain under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Its `collection.json` says `"license": "CC0-1.0"`; the build stops if it does not.
+- Rights: the release dedicates every recording to the public domain under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Its `collection.json` says `"license": "CC0-1.0"`.
 - How they were made: generated with ACE-Step 1.5 Turbo, as the source's README says (`"model": "acestep-v15-turbo"` in `collection.json`).
 - What is here: `tracks.json` (moods, files, seconds, each track's source id and the SHA-256 of the original file), and one folder per mood with a 128 kbps MP3 and its level table (`.json`, what the comb moves from) per track. Moods: Deep Focus 5 tracks, Terminal 5, Orbit 5, Mix 4. Mix holds the four source categories that have one recording each (Chillhop, Zen, Hybrid, Jazz Lounge), so that Skip always has another track to go to. Each file is named by the first 16 characters of its original's SHA-256. Titles and tags are not carried over.
 
