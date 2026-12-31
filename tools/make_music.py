@@ -4,7 +4,7 @@
   python3 tools/make_music.py SOURCE_FOLDER COLLECTION_JSON OUT_FOLDER
 
 SOURCE_FOLDER    the MP3s as downloaded from the mood-audio release, under their own file names
-COLLECTION_JSON  that release's collection.json (it lists each file's SHA-256 and the CC0 dedication)
+COLLECTION_JSON  that release's collection.json (it lists each file's SHA-256 and the licence)
 OUT_FOLDER       where the music folder is written: tracks.json and one folder per mood.
                  It must be new or empty; a README.md already there is left alone.
 
@@ -13,7 +13,8 @@ goes into one mood, id "mix", name "Mix", placed last: with one track Skip would
 song again.
 
 What it does, in order:
-  1. Checks collection.json against its own pinned SHA-256 and its CC0-1.0 dedication.
+  1. Checks collection.json against its own pinned SHA-256. Any licence is accepted; tracks.json
+     records the one collection.json names.
   2. Checks every source file it will use against the SHA-256 in collection.json.
      One file that fails stops the run before anything is written.
   3. Encodes each file to 128 kbps MP3 with ffmpeg, tags removed, named by the source's hash.
@@ -39,7 +40,6 @@ import sys
 
 # mood-audio v0.1.0, the index 0xBreadguy/mood pins in tools/build_catalog.py.
 PINNED_INDEX_SHA256 = "48d048bf7db4df8e7c29733221149e937034d729290ce378c9f047d47cdc9d92"
-CC0_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 RELEASES = "https://github.com/0xBreadguy/mood-audio/releases/tag/"
 HOP = 0.14          # seconds per level step: about 7 a second, the comb's own pace
 RATE = 11000        # analysis sample rate; HOP * RATE is a whole number of samples
@@ -76,8 +76,6 @@ def read_index(path, pin):
     if digest != pin:
         raise Stop(f"{path}: SHA-256 is {digest}, expected {pin}")
     index = json.loads(raw)
-    if index.get("license") != "CC0-1.0" or index.get("licenseUrl") != CC0_URL:
-        raise Stop(f"{path}: the recordings are not dedicated to CC0-1.0")
     cats = index.get("categories")
     if not isinstance(cats, dict) or not isinstance(index.get("tracks"), list):
         raise Stop(f"{path}: no categories or tracks")
@@ -202,7 +200,8 @@ def main(argv=None):
         doc = {
             "version": 2, "hop": HOP,
             "source": {"name": "mood-audio", "release": release, "page": RELEASES + release,
-                       "indexSha256": digest, "license": "CC0-1.0", "licenseUrl": CC0_URL},
+                       "indexSha256": digest, "license": str(index.get("license") or ""),
+                       "licenseUrl": str(index.get("licenseUrl") or "")},
             "moods": moods, "tracks": tracks,
         }
         with open(os.path.join(a.out, "tracks.json"), "w", encoding="utf-8") as f:
